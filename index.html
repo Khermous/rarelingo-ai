@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c35">
+<title>RareLingo AI — Every language deserves AI</title>
+<style>
+:root{--navy:#101c35;--navy2:#182847;--teal:#27c5b5;--ink:#17233b;--muted:#718096;--line:#e6ebf2;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.4px}.mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#6ce1d1);display:grid;place-items:center;color:#10223d;font-weight:900}
+nav{display:flex;gap:18px;align-items:center;font-size:14px;color:#dbe5f2}nav a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:auto;padding:34px 20px 70px}.hero{background:linear-gradient(120deg,#142442,#203c5c);border-radius:24px;color:white;padding:34px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center}
+.eyebrow{color:#8de9dd;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:12px 0}.hero p{color:#d1dbea;line-height:1.6;max-width:590px}.hero-card{background:#ffffff12;border:1px solid #ffffff25;border-radius:18px;padding:20px}.hero-card strong{font-size:28px;display:block}.hero-card span{color:#d1dbea;font-size:13px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid #ffffff35;border-radius:99px;padding:8px 12px;font-size:12px;color:#eaf7f6}
+.layout{display:grid;grid-template-columns:1.5fr .8fr;gap:20px;margin-top:22px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 30px #18284708}.panel h2{margin:0 0 6px;font-size:20px}.sub{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}select,textarea,input{width:100%;border:1px solid #dce3ed;border-radius:11px;padding:12px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:145px;resize:vertical;line-height:1.5}.langrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:750;background:var(--teal);color:#09263a;cursor:pointer}.btn.secondary{background:#edf4f7;color:#26435b}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.output{margin-top:16px;background:#f7fafc;border:1px dashed #cbd6e3;border-radius:12px;padding:15px;min-height:90px;white-space:pre-wrap;color:#45556b;font-size:14px}.tag{display:inline-block;background:#e8f8f5;color:#137c72;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:800}.feature{padding:15px 0;border-bottom:1px solid var(--line)}.feature:last-child{border:0}.feature b{display:block;font-size:14px;margin-bottom:4px}.feature span{font-size:12px;color:var(--muted);line-height:1.5}
+.notice{margin-top:18px;border-radius:12px;background:#fff8e8;border:1px solid #f2dfb5;padding:13px;color:#775a20;font-size:12px;line-height:1.55}.footer{text-align:center;color:#8a96a8;font-size:12px;margin-top:24px}
+@media(max-width:760px){header{padding:14px 18px}nav{display:none}.wrap{padding:20px 14px 45px}.hero{grid-template-columns:1fr;padding:24px}.layout{grid-template-columns:1fr}.hero-card{display:none}.langrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">R</div>RareLingo AI</div><nav><a href="#translator">Translator</a><a href="#business">For business</a><a href="#about">About</a></nav><span class="tag">EARLY PREVIEW</span></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">Every language deserves AI</div><h1>Connect beyond language barriers.</h1><p>A workspace designed for communication across the world's languages — including those underserved by mainstream technology.</p><div class="pills"><span class="pill">Low-resource languages</span><span class="pill">Human-aware quality</span><span class="pill">Built to grow globally</span></div></div><div class="hero-card"><span>Our mission</span><strong>More voices.<br>More connection.</strong><span>One platform for people and businesses.</span></div></section>
+<div class="layout">
+<section class="panel" id="translator"><h2>Text workspace</h2><p class="sub">Choose languages and prepare a translation request.</p>
+<div class="langrow"><div><label for="source">From</label><select id="source"><option>English</option><option>French</option><option>Kabyle</option><option>Tamazight (Central Atlas)</option><option>Tamahaq</option><option>Wolof</option><option>Hausa</option><option>Quechua</option><option>Other / not listed</option></select></div><div><label for="target">To</label><select id="target"><option>French</option><option>English</option><option>Kabyle</option><option>Tamahaq</option><option>Wolof</option><option>Hausa</option><option>Quechua</option><option>Other / not listed</option></select></div></div>
+<label for="message">Your text</label><textarea id="message" placeholder="Type or paste your text here..."></textarea>
+<div class="actions"><button class="btn" id="translate">Prepare request</button><button class="btn secondary" id="clear">Clear</button></div>
+<div class="output" id="result">Your result will appear here when a verified AI translation service is connected.</div>
+<div class="notice"><b>Prototype notice:</b> this preview does not yet perform real AI translation. No text is sent to a server. AI provider integration and language-quality testing are the next development steps.</div>
+</section>
+<aside>
+<section class="panel" id="business"><h2>For businesses</h2><p class="sub">A future multilingual assistant for customer communication.</p>
+<div class="feature"><b>Website assistant</b><span>Answer common customer questions using your business information.</span></div>
+<div class="feature"><b>Multiple language options</b><span>Enable only languages that have passed quality checks.</span></div>
+<div class="feature"><b>Usage dashboard</b><span>Monitor conversations and manage your plan.</span></div>
+<div class="feature"><b>Simple integration</b><span>Connect through a website widget when the service is ready.</span></div>
+</section>
+<section class="panel" id="about" style="margin-top:18px"><h2>Built responsibly</h2><p class="sub">RareLingo AI will label language support transparently. Experimental output will never be presented as verified.</p><span class="tag">Quality before quantity</span></section>
+</aside></div>
+<div class="footer">RareLingo AI · Early prototype · Not yet connected to an AI service</div>
+</main>
+<script>
+const message=document.getElementById('message'),result=document.getElementById('result');
+document.getElementById('translate').addEventListener('click',()=>{
+ const text=message.value.trim();
+ if(!text){result.textContent='Please enter some text first.';return;}
+ const from=document.getElementById('source').value,to=document.getElementById('target').value;
+ result.textContent=`Request prepared: ${from} → ${to}\n\nAI translation is not connected in this prototype yet. Your text stays in this browser.`;
+});
+document.getElementById('clear').addEventListener('click',()=>{message.value='';result.textContent='Your result will appear here when a verified AI translation service is connected.';});
+</script>
+</body></html>
