@@ -73,7 +73,38 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { headers: HEADERS });
     }
+    if (request.method === "GET" && url.pathname === "/test") {
+      try {
+        const result = await env.AI.run(MODEL, {
+          messages: [
+            {
+              role: "system",
+              content: "Translate faithfully into Kabyle (Taqbaylit). Return only the translation."
+            },
+            {
+              role: "user",
+              content: "Translate from French to Kabyle: Bonjour, comment vas-tu ?"
+            }
+          ],
+          max_tokens: 1000,
+          temperature: 0.2
+        });
 
+        const translation = extractText(result);
+
+        return json({
+          status: translation ? "success" : "no_translation",
+          translation,
+          debug: {
+            resultType: typeof result,
+            resultKeys: result && typeof result === "object" ? Object.keys(result) : [],
+            response: result?.response ?? null
+          }
+        });
+      } catch (error) {
+        return json({ error: String(error) }, 500);
+      }
+    }
     if (request.method === "GET" && url.pathname === "/") {
       return json({
         project: "RareLingo AI",
