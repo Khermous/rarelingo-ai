@@ -175,6 +175,7 @@ When the target language is Kabyle (Taqbaylit):
     debug: {
       resultType: typeof result,
       resultKeys: result && typeof result === "object" ? Object.keys(result) : [],
+      choices: result?.choices ?? null,
       responseType: typeof result?.response,
       outputType: Array.isArray(result?.output) ? "array" : typeof result?.output,
       choicesType: Array.isArray(result?.choices) ? "array" : typeof result?.choices
