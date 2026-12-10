@@ -1,15 +1,69 @@
+
 const MODEL = "@cf/openai/gpt-oss-20b";
+
+const HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Access-Control-Allow-Origin": "https://khermous.github.io",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type"
+};
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Access-Control-Allow-Origin": "https://khermous.github.io",
-      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type"
-    }
+    headers: HEADERS
   });
+}
+
+function extractText(result) {
+  if (!result) return "";
+
+  if (typeof result === "string") {
+    return result.trim();
+  }
+
+  if (result.choices?.[0]?.message?.content) {
+    return extractText(result.choices[0].message.content);
+  }
+
+  if (typeof result.response === "string" && result.response.trim()) {
+    return result.response.trim();
+  }
+
+  if (typeof result.output_text === "string" && result.output_text.trim()) {
+    return result.output_text.trim();
+  }
+
+  if (Array.isArray(result.output)) {
+    return result.output
+      .filter(item => item.type === "message" || item.type === "output_text")
+      .map(item => extractText(item.content ?? item.text ?? ""))
+      .filter(Boolean)
+      .join("\n")
+      .trim();
+  }
+
+  if (Array.isArray(result)) {
+    return result
+      .map(item => extractText(item))
+      .filter(Boolean)
+      .join("\n")
+      .trim();
+  }
+
+  if (Array.isArray(result.content)) {
+    return result.content
+      .map(item => extractText(item.text ?? item))
+      .filter(Boolean)
+      .join("\n")
+      .trim();
+  }
+
+  if (typeof result.text === "string") {
+    return result.text.trim();
+  }
+
+  return "";
 }
 
 export default {
@@ -17,19 +71,13 @@ export default {
     const url = new URL(request.url);
 
     if (request.method === "OPTIONS") {
-      return new Response(null, {
-        headers: {
-          "Access-Control-Allow-Origin": "https://khermous.github.io",
-          "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-          "Access-Control-Allow-Headers": "Content-Type"
-        }
-      });
+      return new Response(null, { headers: HEADERS });
     }
 
     if (request.method === "GET" && url.pathname === "/") {
       return json({
         project: "RareLingo AI",
-        status: env.AI ? "AI binding detected" : "AI binding missing",
+        status: env.AI ? "AI connected" : "AI binding missing",
         model: MODEL
       });
     }
@@ -49,33 +97,38 @@ export default {
           typeof source !== "string" ||
           typeof target !== "string"
         ) {
-          return json({ error: "Texte et langues obligatoires." }, 400);
+          return json({
+            error: "Texte et langues obligatoires."
+          }, 400);
         }
 
         if (text.length > 3000) {
-          return json({ error: "Maximum 3000 caractères." }, 400);
+          return json({
+            error: "Maximum 3000 caractères."
+          }, 400);
         }
 
         const result = await env.AI.run(MODEL, {
           messages: [
             {
               role: "system",
-              content: "You are a careful multilingual translation assistant. Translate faithfully, preserve meaning and cultural context. Never invent words. If you cannot translate reliably, say so clearly. Return only the translation."
+              content: "You are a professional multilingual translator. Translate faithfully from the source language into the target language. Preserve meaning, tone and cultural context. Never invent words or information. Return only the translation. If you cannot translate reliably, clearly state that."
             },
             {
               role: "user",
               content: `Translate from ${source} to ${target}:\n\n${text}`
             }
           ],
-          max_tokens: 700,
+          max_tokens: 1000,
           temperature: 0.2
         });
 
-        const translation = result?.response ?? result?.output ?? null;
+        const translation = extractText(result);
 
         if (!translation) {
           return json({
-            error: "The AI model returned no translation."
+            error: "The AI model returned no translation.",
+            details: "No usable text was found in the model response."
           }, 502);
         }
 
@@ -90,6 +143,7 @@ export default {
 
       } catch (error) {
         console.error("RareLingo AI error:", error);
+
         return json({
           error: "AI translation failed.",
           details: String(error)
@@ -97,6 +151,8 @@ export default {
       }
     }
 
-    return json({ error: "Route not found." }, 404);
+    return json({
+      error: "Route not found."
+    }, 404);
   }
 };
