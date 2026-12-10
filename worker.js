@@ -138,10 +138,17 @@ When the target language is Kabyle (Taqbaylit):
         const translation = extractText(result);
 
         if (!translation) {
-          return json({
-            error: "The AI model returned no translation.",
-            details: "No usable text was found in the model response."
-          }, 502);
+  return json({
+    error: "The AI model returned no translation.",
+    details: "No usable text was found in the model response.",
+    debug: {
+      resultType: typeof result,
+      resultKeys: result && typeof result === "object" ? Object.keys(result) : [],
+      responseType: typeof result?.response,
+      outputType: Array.isArray(result?.output) ? "array" : typeof result?.output,
+      choicesType: Array.isArray(result?.choices) ? "array" : typeof result?.choices
+    }
+  }, 502);
         }
 
         return json({
