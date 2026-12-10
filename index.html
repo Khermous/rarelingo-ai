@@ -42,14 +42,50 @@ label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}select,text
 </aside></div>
 <div class="footer">RareLingo AI · Early prototype · Not yet connected to an AI service</div>
 </main>
+
 <script>
-const message=document.getElementById('message'),result=document.getElementById('result');
-document.getElementById('translate').addEventListener('click',()=>{
- const text=message.value.trim();
- if(!text){result.textContent='Please enter some text first.';return;}
- const from=document.getElementById('source').value,to=document.getElementById('target').value;
- result.textContent=`Request prepared: ${from} → ${to}\n\nAI translation is not connected in this prototype yet. Your text stays in this browser.`;
+const API_URL = "https://rarelingo-ai-api.hafidkhermous.workers.dev/translate";
+
+const message = document.getElementById("message");
+const result = document.getElementById("result");
+
+document.getElementById("translate").addEventListener("click", async () => {
+  const text = message.value.trim();
+
+  if (!text) {
+    result.textContent = "Please enter some text first.";
+    return;
+  }
+
+  const source = document.getElementById("source").value;
+  const target = document.getElementById("target").value;
+
+  result.textContent = "Translating...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, source, target })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Translation failed.");
+    }
+
+    result.textContent = data.translation || "No translation returned.";
+
+  } catch (error) {
+    result.textContent = "Error: " + error.message;
+  }
 });
-document.getElementById('clear').addEventListener('click',()=>{message.value='';result.textContent='Your result will appear here when a verified AI translation service is connected.';});
+
+document.getElementById("clear").addEventListener("click", () => {
+  message.value = "";
+  result.textContent = "Your result will appear here.";
+});
 </script>
+ 
 </body></html>
